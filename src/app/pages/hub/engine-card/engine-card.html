@@ -1,0 +1,23 @@
+<article class="flex items-stretch justify-between p-4
+  border border-neutral-300 border-solid rounded-xl
+  shadow-md hover:shadow-xl
+  hover:scale-105
+  duration-150 cursor-pointer"
+
+  [class.bg-emerald-200]="isOnline()"
+  [class.bg-red-300]="isOffline()"
+  [class.animate-pulse]="engineStatusResource.isLoading()">
+  <div class="flex justify-around flex-col gap-1">
+    @let engineValue = engine();
+    <h2 class="text-sm">{{ engineValue.name }}</h2>
+    <p class="text-xs">{{ engineValue.address }}</p>
+  </div>
+  <div>
+    @if (!engineStatusResource.isLoading()) {
+      <span>{{ engineStatusResource.value() | appEngineStatusLabel }}</span>
+    } @else {
+      <span>Pinging...</span>
+    }
+  </div>
+</article>
+

@@ -1,0 +1,28 @@
+<section>
+  <h2>Engines list</h2>
+  <input type="text" [(ngModel)]="search">
+  @if (enginesResource.isLoading()) {
+    <app-engine-list-skeleton />
+  } @else if (enginesResource.error()) {
+    <p class="text-center text-red-600 italic">
+      <span class="font-bold not-italic">Error:</span> {{ enginesResource.error()?.message }}
+    </p>
+  } @else if (enginesResource.hasValue()) {
+    <ul class="mx-auto w-full max-w-sm
+           flex flex-col gap-1">
+      @for (engine of enginesResource.value(); track engine.id) {
+        <li>
+          <app-engine-card [engine]="engine" />
+        </li>
+      } @empty {
+        <p class="text-center italic text-neutral-500">
+          No engines found for "{{ search() }}"...
+        </p>
+      }
+    </ul>
+
+    <button (click)="refreshAll()">
+      refresh
+    </button>
+  }
+</section>

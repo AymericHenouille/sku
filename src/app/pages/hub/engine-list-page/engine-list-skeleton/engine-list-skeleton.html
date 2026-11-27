@@ -1,0 +1,16 @@
+<ul class="mx-auto w-full max-w-sm animate-pulse
+  flex flex-col gap-1">
+  @for (card of cards; track card) {
+    <li clas="w-full">
+      <article class="flex items-stretch justify-between p-4
+        border border-neutral-300 border-solid rounded-xl
+        shadow-md">
+        <div class="flex justify-around flex-col gap-1">
+          <div class="text-sm bg-neutral-300 rounded-full w-24 text-center text-neutral-300">.</div>
+          <div class="text-xs bg-neutral-300 rounded-full w-32 text-center text-neutral-300">.</div>
+        </div>
+        <div class="h-2.5 bg-neutral-300 rounded-full w-12"></div>
+      </article>
+    </li>
+  }
+</ul>
