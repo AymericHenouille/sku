@@ -30,7 +30,9 @@
             "server": "src/main.server.ts",
             "outputMode": "server",
             "security": {
-              "allowedHosts": []
+              "allowedHosts": [
+                "sku.local"
+              ]
             },
             "ssr": {
               "entry": "src/server.ts"

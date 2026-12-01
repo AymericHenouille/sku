@@ -34,6 +34,7 @@ export const Engine = zod.object({
   broadcast: zod.ipv4(),
   mac: zod.mac(),
   port: zod.number().int().nonnegative().max(65535).default(9),
+  autoStart: zod.boolean().default(false),
 });
 
 export const Engines = Engine.partial({ id: true }).array().transform((engines) => {

@@ -1,16 +1,19 @@
 import { Engine, Engines } from '../../../app/features/engines';
-import { EngineLoaderOptions } from './engine-loader-options';
+import type { EngineLoaderServiceOptions } from './server-engine-loader-service-options';
 
 export class ServerEngineLoaderService {
   public constructor(
-    private readonly engineLoaderOptions: EngineLoaderOptions,
+    private readonly engineLoaderOptions: EngineLoaderServiceOptions,
   ) { }
 
   public async loadAllEngineMetadatas(): Promise<Engine[]> {
-    const schema = this.engineLoaderOptions.enginesSchema;
-    const engines = JSON.parse(schema);
     return Engines
       .default(() => [])
-      .parseAsync(engines);
+      .parseAsync(this.engineLoaderOptions);
+  }
+
+  public async getAutostartedEngines(): Promise<Engine[]> {
+    const engines = await this.loadAllEngineMetadatas();
+    return engines.filter((engine) => engine.autoStart);
   }
 }

@@ -11,8 +11,8 @@ import apiRoutes from './api/api-routes';
 export default function createServer(application: Express, browserDistFolder: string): Server<typeof IncomingMessage, typeof ServerResponse> {
   const angularApp = new AngularNodeAppEngine();
 
-  const schema = process.env['ENGINES_SCHEMA'];
-  const serverEngineService = createServerEngineService(schema);
+  const options = process.env['SKU_OPTIONS'];
+  const serverEngineService = createServerEngineService(options);
 
   application.use(express.json());
 

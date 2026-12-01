@@ -1,6 +1,9 @@
 {
   "name": "sku",
-  "version": "0.0.0",
+  "version": "1.0.1",
+  "engines": {
+    "node": "24"
+  },
   "scripts": {
     "ng": "ng",
     "start": "ng serve",

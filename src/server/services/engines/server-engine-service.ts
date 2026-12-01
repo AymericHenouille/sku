@@ -1,4 +1,4 @@
-import { Engine, EngineStatusResponse  } from '../../../app/features/engines';
+import { Engine, EngineStatus, EngineStatusResponse  } from '../../../app/features/engines';
 import { EngineWakeupService } from './engine-wakeup-service';
 import { ServerEngineLoaderService } from './server-engine-loader-service';
 import { ServerEngineStatusService } from './server-engine-status-service';
@@ -33,9 +33,9 @@ export class ServerEngineService {
   public async wakeupEngineById(engineId: Engine['id']): Promise<EngineStatusResponse | undefined> {
     const engine = await this.getEngineById(engineId);
     if (engine === undefined) return undefined;
-    const status = await this.engineWakeupService.wakeupEngine(engine);
-    if (!status) return undefined;
-    return this.getEngineStatus(engineId);
+    const isOnline = await this.engineWakeupService.wakeupEngine(engine);
+    const status = EngineStatus.parse(isOnline);
+    return EngineStatusResponse.parse(status);
   }
 
   public async getEngineStatus(engineId: Engine['id']): Promise<EngineStatusResponse | undefined> {
