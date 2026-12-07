@@ -1,10 +1,14 @@
-import { Component, computed, HostListener, inject, input } from '@angular/core';
-import { Engine, EngineService } from '../../../features/engines';
-import { EngineStatusLabel } from '../engine-status';
+import { Component, computed, inject, input } from '@angular/core';
+import { RouterLink } from '@angular/router';
+import { Engine, EngineService, EngineStatus } from '../../../features/engines';
+import { EngineStatusLabel } from '../engine-status-label';
 
 @Component({
   selector: 'app-engine-card',
-  imports: [EngineStatusLabel],
+  imports: [
+    RouterLink,
+    EngineStatusLabel,
+  ],
   templateUrl: './engine-card.html',
 })
 export class EngineCard {
@@ -18,19 +22,17 @@ export class EngineCard {
 
   protected readonly engineStatusResource = this.engineService.getEngineStatusByIdResource(this.engineId);
 
-  protected readonly isOnline = computed(() => {
-    if (this.engineStatusResource.isLoading()) return false;
-    const status = this.engineStatusResource.value();
-    return status === 'started';
-  });
+  private readonly checkStatus = (targetStatus: EngineStatus) => {
+    return () => {
+      if (this.engineStatusResource.isLoading()) return false;
+      const status = this.engineStatusResource.value();
+      return status === targetStatus;
+    };
+  };
 
-  protected readonly isOffline = computed(() => {
-    if (this.engineStatusResource.isLoading()) return false;
-    const status = this.engineStatusResource.value();
-    return status === 'stopped';
-  });
+  protected readonly isOnline = computed(this.checkStatus('started'));
+  protected readonly isOffline = computed(this.checkStatus('stopped'));
 
-  @HostListener('click')
   public refreshStatus(): boolean {
     return this.engineStatusResource.reload();
   }
