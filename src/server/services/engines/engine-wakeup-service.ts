@@ -40,10 +40,10 @@ export class EngineWakeupService {
         return true;
       }));
 
-      const nameLength = engines.map((engine) => engine.name.length + 3).reduce((previous, current) => {
+      const nameLength = engines.map((engine) => engine.name.length).reduce((previous, current) => {
         if (current > previous) return current;
         return previous;
-      }, 0);
+      }, 0) + 4;
 
       const lines = [];
       for (let index = 0 ; index < engines.length ; index++) {
@@ -59,6 +59,13 @@ export class EngineWakeupService {
 
       console.info(' Auto -'.padStart(linesLength, '-'));
       lines.forEach((line) => console.info(line));
+      const date = new Date();
+      const hours = date.getHours();
+      const minutes = date.getMinutes();
+
+      console.info(`- (${hours.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}) `.padEnd(linesLength, '-'));
+      console.log('\n');
+
     } catch (error) {
       console.error('Engine autostart failed:', error);
     } finally {
